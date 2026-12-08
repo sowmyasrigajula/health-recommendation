@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BrainBattle - The Ultimate Mind Challenge</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Welcome Screen -->
+        <div id="welcomeScreen" class="screen active">
+            <div class="logo-container">
+                <h1 class="game-title">🧠 BrainBattle</h1>
+                <p class="subtitle">The Ultimate Mind Challenge</p>
+            </div>
+            
+            <div class="player-setup">
+                <h2>Enter Your Name</h2>
+                <input type="text" id="playerName" placeholder="Your Name" maxlength="20">
+                <button onclick="startGame()" class="btn btn-primary">Start Challenge</button>
+            </div>
+
+            <div class="game-modes">
+                <h3>Challenge Modes Available:</h3>
+                <div class="mode-grid">
+                    <div class="mode-card">
+                        <span class="mode-icon">🧮</span>
+                        <h4>Math Master</h4>
+                        <p>Quick calculations & problem solving</p>
+                    </div>
+                    <div class="mode-card">
+                        <span class="mode-icon">🧩</span>
+                        <h4>Logic Puzzles</h4>
+                        <p>Pattern recognition & reasoning</p>
+                    </div>
+                    <div class="mode-card">
+                        <span class="mode-icon">🔤</span>
+                        <h4>Word Wizard</h4>
+                        <p>Vocabulary & word games</p>
+                    </div>
+                    <div class="mode-card">
+                        <span class="mode-icon">🎯</span>
+                        <h4>Memory Match</h4>
+                        <p>Visual memory & recall</p>
+                    </div>
+                    <div class="mode-card">
+                        <span class="mode-icon">🌍</span>
+                        <h4>Trivia Quest</h4>
+                        <p>General knowledge challenge</p>
+                    </div>
+                    <div class="mode-card">
+                        <span class="mode-icon">⚡</span>
+                        <h4>Speed Round</h4>
+                        <p>Beat the clock!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Menu -->
+        <div id="menuScreen" class="screen">
+            <div class="player-info">
+                <h2>Welcome, <span id="displayName"></span>! 👋</h2>
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Total Score:</span>
+                        <span class="stat-value" id="totalScore">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Challenges Won:</span>
+                        <span class="stat-value" id="challengesWon">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <h2>Choose Your Challenge</h2>
+            <div class="menu-buttons">
+                <button onclick="selectMode('math')" class="btn btn-game">🧮 Math Master</button>
+                <button onclick="selectMode('logic')" class="btn btn-game">🧩 Logic Puzzles</button>
+                <button onclick="selectMode('word')" class="btn btn-game">🔤 Word Wizard</button>
+                <button onclick="selectMode('memory')" class="btn btn-game">🎯 Memory Match</button>
+                <button onclick="selectMode('trivia')" class="btn btn-game">🌍 Trivia Quest</button>
+                <button onclick="selectMode('speed')" class="btn btn-game">⚡ Speed Round</button>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="gameScreen" class="screen">
+            <div class="game-header">
+                <div class="game-info">
+                    <span class="mode-title" id="currentMode"></span>
+                    <div class="progress-container">
+                        <span>Question <span id="currentQuestion">1</span> of <span id="totalQuestions">10</span></span>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="game-stats">
+                    <div class="timer" id="timer">⏱️ 30s</div>
+                    <div class="score">Score: <span id="currentScore">0</span></div>
+                </div>
+            </div>
+
+            <div class="question-container">
+                <div class="question-box">
+                    <h3 id="questionText">Loading question...</h3>
+                    <div id="questionImage" class="question-image"></div>
+                </div>
+
+                <div id="answersContainer" class="answers-container">
+                    <!-- Answers will be dynamically inserted -->
+                </div>
+
+                <div id="memoryGame" class="memory-game hidden">
+                    <!-- Memory cards will be dynamically inserted -->
+                </div>
+
+                <div id="feedbackContainer" class="feedback hidden">
+                    <div class="feedback-content">
+                        <span class="feedback-icon"></span>
+                        <p class="feedback-text"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="resultsScreen" class="screen">
+            <div class="results-container">
+                <h2 class="results-title">Challenge Complete! 🎉</h2>
+                
+                <div class="final-score">
+                    <div class="score-circle">
+                        <span id="finalScore">0</span>
+                        <span class="score-label">points</span>
+                    </div>
+                </div>
+
+                <div class="performance-stats">
+                    <div class="perf-stat">
+                        <span class="perf-icon">✅</span>
+                        <span class="perf-label">Correct Answers</span>
+                        <span class="perf-value" id="correctAnswers">0</span>
+                    </div>
+                    <div class="perf-stat">
+                        <span class="perf-icon">❌</span>
+                        <span class="perf-label">Wrong Answers</span>
+                        <span class="perf-value" id="wrongAnswers">0</span>
+                    </div>
+                    <div class="perf-stat">
+                        <span class="perf-icon">🎯</span>
+                        <span class="perf-label">Accuracy</span>
+                        <span class="perf-value" id="accuracy">0%</span>
+                    </div>
+                    <div class="perf-stat">
+                        <span class="perf-icon">⚡</span>
+                        <span class="perf-label">Avg Time</span>
+                        <span class="perf-value" id="avgTime">0s</span>
+                    </div>
+                </div>
+
+                <div class="achievement" id="achievement">
+                    <span class="achievement-badge" id="badge">🏆</span>
+                    <h3 id="achievementTitle">Amazing!</h3>
+                    <p id="achievementText">You're a true champion!</p>
+                </div>
+
+                <div class="results-actions">
+                    <button onclick="showMenu()" class="btn btn-secondary">Back to Menu</button>
+                    <button onclick="restartChallenge()" class="btn btn-primary">Try Again</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Particle effects container -->
+    <div id="particles" class="particles"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
